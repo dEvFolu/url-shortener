@@ -25,4 +25,7 @@ public class UrlValidatorTest {
         assertTrue(urlValidator.isValid("https://example.com"));
     }
 
+    @Test void rejectsAUrlWithoutADomain() {
+        assertFalse(urlValidator.isValid("https://"));
+    }
 }
