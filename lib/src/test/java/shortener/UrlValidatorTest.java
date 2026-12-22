@@ -9,5 +9,9 @@ public class UrlValidatorTest {
         assertFalse(urlValidator.isValid(" "));
     }
 
+    @Test void rejectsANonHttpUrl() {
+        UrlValidator urlValidator = new UrlValidator();
+        assertFalse(urlValidator.isValid("ftp://example.com"));
+    }
 
 }
