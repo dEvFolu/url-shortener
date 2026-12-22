@@ -1,17 +1,28 @@
 package shortener;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class UrlValidatorTest {
+
+    private UrlValidator urlValidator;
+
+    @BeforeEach void init() {
+        urlValidator = new UrlValidator();
+    }
+
+
     @Test void rejectsABlankUrl() {
-        UrlValidator urlValidator = new UrlValidator();
         assertFalse(urlValidator.isValid(" "));
     }
 
     @Test void rejectsANonHttpUrl() {
-        UrlValidator urlValidator = new UrlValidator();
         assertFalse(urlValidator.isValid("ftp://example.com"));
+    }
+
+    @Test void acceptsAValidHttpsUrl() {
+        assertTrue(urlValidator.isValid("https://example.com"));
     }
 
 }
