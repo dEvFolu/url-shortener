@@ -19,4 +19,11 @@ public class CodeGeneratorTest {
         String code = codeGenerator.generate();
         assertEquals(7, code.length());
     }
+
+    @Test
+    void createsADifferentCodeEachTime() {
+        String firstCode = codeGenerator.generate();
+        String secondCode = codeGenerator.generate();
+        assertNotEquals(firstCode, secondCode);
+    }
 }
