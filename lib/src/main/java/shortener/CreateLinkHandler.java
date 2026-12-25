@@ -15,6 +15,10 @@ public class CreateLinkHandler implements RequestHandler<APIGatewayV2HTTPEvent, 
     @Override
     public APIGatewayV2HTTPResponse handleRequest(APIGatewayV2HTTPEvent input, Context context) {
         APIGatewayV2HTTPResponse response = new APIGatewayV2HTTPResponse();
+        if (input.getBody() == null) {
+            response.setStatusCode(400);
+            return response;
+        }
         CreateLinkRequest linkRequest;
 
         try {
@@ -23,7 +27,7 @@ public class CreateLinkHandler implements RequestHandler<APIGatewayV2HTTPEvent, 
             response.setStatusCode(400);
             return response;
         }
-        
+
         String url = linkRequest.url();
         if (!urlValidator.isValid(url)) {
             response.setStatusCode(400);

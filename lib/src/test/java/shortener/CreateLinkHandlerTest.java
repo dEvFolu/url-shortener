@@ -53,4 +53,10 @@ public class CreateLinkHandlerTest {
         assertEquals(400, response.getStatusCode());
     }
 
+    @Test
+    void returns400WhenThereIsNoBody() {
+        APIGatewayV2HTTPResponse response = createLinkHandler.handleRequest(event, null);
+        assertEquals(400, response.getStatusCode());
+    }
+
 }
