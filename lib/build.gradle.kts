@@ -23,6 +23,8 @@ dependencies {
 
     implementation("com.amazonaws:aws-lambda-java-core:1.4.1")
     implementation("com.amazonaws:aws-lambda-java-events:3.17.0")
+
+    implementation("tools.jackson.core:jackson-databind:3.3.1")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
