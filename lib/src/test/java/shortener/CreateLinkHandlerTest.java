@@ -4,6 +4,7 @@ import com.amazonaws.services.lambda.runtime.events.APIGatewayV2HTTPEvent;
 import com.amazonaws.services.lambda.runtime.events.APIGatewayV2HTTPResponse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.ObjectMapper;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -57,6 +58,20 @@ public class CreateLinkHandlerTest {
     void returns400WhenThereIsNoBody() {
         APIGatewayV2HTTPResponse response = createLinkHandler.handleRequest(event, null);
         assertEquals(400, response.getStatusCode());
+    }
+
+    @Test
+    void returnsTheShortCodeInTheBody() {
+        event.setBody(
+                """
+                        {"url": "https://example.com"}
+                        """
+        );
+        APIGatewayV2HTTPResponse response = createLinkHandler.handleRequest(event, null);
+        assertNotNull(response.getBody());
+
+        CreateLinkResponse linkResponse = new ObjectMapper().readValue(response.getBody(), CreateLinkResponse.class);
+        assertEquals(7, linkResponse.code().length());
     }
 
 }
